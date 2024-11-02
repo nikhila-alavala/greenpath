@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carbon Calculator</title>
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBiE0JcBt6bo2-edsNh4RzmmmyFcYf85PM&callback=initMap"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Interactive Carbon Calculator</h1>
+    <div>
+      <input id="start" type="text" placeholder="Starting location" />
+      <input id="end" type="text" placeholder="Destination" />
+      <select id="transportation">
+        <option value="driving">Car</option>
+        <option value="transit">Train</option>
+        <option value="flying">Plane</option>
+      </select>
+      <button onclick="calculateRoute()" id="calculate">Calculate Carbon Footprint</button>
+    </div>
+    <div>
+      <input id="vehicleMake" type="text" placeholder="Vehicle Make" />
+      <input id="vehicleModel" type="text" placeholder="Vehicle Model" />
+      <input id="vehicleYear" type="number" placeholder="Vehicle Year" />
+    </div>
+
+    <div id="result"></div>
+
+    <div id="map"></div>
+  </body>
+</html>
