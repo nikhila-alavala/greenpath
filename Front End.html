@@ -4,13 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carbon Calculator</title>
-    <script
-      async
-      defer
-      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBiE0JcBt6bo2-edsNh4RzmmmyFcYf85PM&callback=initMap"
-    ></script>
+    <script type="module" src="./js/script.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="script.js" defer></script>
+
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -24,10 +20,10 @@
           <!-- Additional destinations will be appended here -->
         </div>
 
-        <input id="end" type="text" placeholder="Final destination" />
+        <input id="end" type="text" placeholder="Destination" />
         <button type="button" onclick="addWaypoint()">Add Destination</button>
 
-        <button onclick="calculateRoute()" id="calculate">Show Routes</button>
+        <button id="calculate">Show Routes</button>
       </div>
 
       <select id="transportation">
@@ -44,6 +40,11 @@
     </div>
 
     <div id="result"></div>
+
+    <div>
+      <h2>Route Information</h2>
+      <p id="distance-display">Distance: Not Calculated</p>
+    </div>
 
     <div id="map"></div>
   </body>
