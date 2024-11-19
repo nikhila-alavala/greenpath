@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carbon Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Flight Carbon Calculator</h1>
+    <div>
+      <input id="origin" type="text" placeholder="Origin (e.g., AEP)" />
+      <input id="destination" type="text" placeholder="Destination (e.g., ALG)" />
+      <input id="maxBudget" type="number" placeholder="Enter your max budget" />
+      <button id="searchButton">Search Flights</button>
+    </div>
+
+    <div id="result">
+      <h2>Search Results</h2>
+      <table border="1" id="flightsTable" style="width: 100%; text-align: left;">
+        <thead>
+          <tr>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Price</th>
+            <th>CO2 Emissions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Flight results will be appended here -->
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      document.getElementById("searchButton").addEventListener("click", async () => {
+        const origin = document.getElementById("origin").value;
+        const destination = document.getElementById("destination").value;
+        const maxBudget = document.getElementById("maxBudget").value;
+
+        try {
+          const response = await axios.post("http://127.0.0.1:5000/search_flights", {
+            origin,
+            destination,
+            max_budget: parseFloat(maxBudget),
+          });
+
+          const results = response.data;
+          const tableBody = document.querySelector("#flightsTable tbody");
+          tableBody.innerHTML = ""; // Clear previous results
+
+          if (results.length === 0) {
+            tableBody.innerHTML = "<tr><td colspan='4'>No flights found</td></tr>";
+          } else {
+            results.forEach(flight => {
+              const row = `
+                <tr>
+                  <td>${flight.origin}</td>
+                  <td>${flight.destination}</td>
+                  <td>${flight.price}</td>
+                  <td>${flight.co2_emissions}</td>
+                </tr>
+              `;
+              tableBody.innerHTML += row;
+            });
+          }
+        } catch (error) {
+          console.error("Error fetching flight data:", error);
+          alert("An error occurred. Please try again.");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Carbon Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+      }
+      h1 {
+        color: #333;
+      }
+      .option-button {
+        margin: 20px;
+        padding: 15px 30px;
+        font-size: 18px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .option-button:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Interactive Carbon Calculator</h1>
+    <div>
+      <button class="option-button" onclick="handleOptionClick('car')">Car</button>
+      <button class="option-button" onclick="handleOptionClick('train')">Train</button>
+      <button class="option-button" onclick="handleOptionClick('plane')">Plane</button>
+    </div>
+
+    <script>
+      function handleOptionClick(option) {
+        if (option === 'plane') {
+          window.location.href = 'flight_calculator.html'; // Redirects to the flight calculator page
+        } else {
+          alert(`The ${option} carbon calculator is under development!`);
+        }
+      }
+    </script>
+  </body>
+</html>
