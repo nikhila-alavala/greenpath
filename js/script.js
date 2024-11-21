@@ -49,7 +49,6 @@ document.getElementById("calculate").addEventListener("click", () => {
   }
 });
 
-
 document.getElementById("calculate").addEventListener("click", () => {
   const start = document.getElementById("start").value;
   const transportation = document.getElementById("transportation").value;
