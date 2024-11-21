@@ -1,39 +1,89 @@
 from flask import Flask, request, jsonify
-from flask_cors import CORS  # Import CORS
+from flask_cors import CORS  
 import pandas as pd
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for all routes
+CORS(app)  
 
-# Path to Full_Flight_data.csv
 DATA_FILE = 'Full_Flight_data.csv'
 
-# Filter flights function
-def filter_flights(max_budget, origin, destination):
+def normalize_flight_data():
     df = pd.read_csv(DATA_FILE)
+    columns_to_normalize = ['duration', 'avg_co2_emissions', 'stops', 'price']
+    for col in columns_to_normalize:
+        min_val = df[col].min()
+        max_val = df[col].max()
+        df[f'{col}_normalized'] = (df[col] - min_val) / (max_val - min_val)
+        df[f'{col}_normalized'] = df[f'{col}_normalized'].fillna(0)
+
+    df.to_csv(DATA_FILE, index=False)
+    print("Normalized columns added to Full_Flight_Data.csv.")
+
+def check_and_normalize():
+    df = pd.read_csv(DATA_FILE)
+    if not all([f'{col}_normalized' in df.columns for col in ['duration', 'avg_co2_emissions', 'stops', 'price']]):
+        print("Normalizing data and adding columns to Full_Flight_Data.csv...")
+        normalize_flight_data()
+    else:
+        print("Data already normalized. Skipping normalization.")
+
+def calculate_scores(preferences, filtered_flights):
+    scored_flights = pd.DataFrame(filtered_flights)
+
+    scored_flights['customer_preference_score'] = (
+        preferences['duration'] * (1 - scored_flights['duration_normalized']) +
+        preferences['co2'] * (1 - scored_flights['avg_co2_emissions_normalized']) +
+        preferences['stops'] * (1 - scored_flights['stops_normalized']) +
+        preferences['price'] * (1 - scored_flights['price_normalized'])
+    )
     
+    scored_flights = scored_flights.sort_values(by='customer_preference_score', ascending=False)
+    return scored_flights[[
+        'origin', 'destination', 'price', 'duration', 'co2_emissions', 'stops', 'customer_preference_score'
+    ]].to_dict(orient='records')
+
+def filter_flights(max_budget, origin):
+    df = pd.read_csv(DATA_FILE)
+
     filtered_flights = df[
         (df['price'] <= max_budget) & 
-        (df['origin'] == origin) & 
-        (df['destination'] == destination)
+        (df['origin'] == origin)
     ]
-    sorted_flights = filtered_flights[['origin', 'destination', 'price', 'co2_emissions']].sort_values(by='price')
-    
+
+    sorted_flights = filtered_flights[['origin', 'destination', 'price', 'co2_emissions', 'duration', 'stops', 'duration_normalized', 'avg_co2_emissions_normalized','stops_normalized','price_normalized']].sort_values(by='price')
     return sorted_flights.to_dict(orient='records')
 
-# API endpoint for flight search
 @app.route('/search_flights', methods=['POST'])
 def search_flights():
     data = request.json
     max_budget = data.get('max_budget')
     origin = data.get('origin')
-    destination = data.get('destination')
+    preferences = data.get('preferences', {})
     
-    if not max_budget or not origin or not destination:
+    if not max_budget or not origin:
         return jsonify({"error": "Missing required fields"}), 400
-    
-    result = filter_flights(float(max_budget), origin, destination)
-    return jsonify(result)
+
+    filtered_flights = filter_flights(float(max_budget), origin)
+    if not filtered_flights:
+        print("No flights found after filtering.")
+        return jsonify([])  
+    filtered_flights_df = pd.DataFrame(filtered_flights)
+
+    filtered_flights_df = filtered_flights_df.dropna()
+    if filtered_flights_df.empty:
+        print("No flights left after removing NaN values.")
+        return jsonify([])
+
+    scored_flights = calculate_scores(preferences, filtered_flights_df.to_dict(orient='records'))
+    if not scored_flights:
+        print("No flights found after scoring.")
+        return jsonify([])
+
+    print("Returning Scored Flights:")
+    print(scored_flights[:100]) 
+    return jsonify(scored_flights[:100])
+
 
 if __name__ == '__main__':
+    check_and_normalize()
     app.run(debug=True)
