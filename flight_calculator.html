@@ -11,9 +11,32 @@
     <h1>Flight Carbon Calculator</h1>
     <div>
       <input id="origin" type="text" placeholder="Origin (e.g., AEP)" />
-      <input id="destination" type="text" placeholder="Destination (e.g., ALG)" />
       <input id="maxBudget" type="number" placeholder="Enter your max budget" />
       <button id="searchButton">Search Flights</button>
+    </div>
+
+    <div>
+      <h2>Preferences</h2>
+      <div>
+        <label for="durationSlider">Flight Duration Importance (0-10): </label>
+        <input type="range" id="durationSlider" min="0" max="10" value="5" />
+        <span id="durationValue">5</span>
+      </div>
+      <div>
+        <label for="co2Slider">CO2 Emissions Importance (0-10): </label>
+        <input type="range" id="co2Slider" min="0" max="10" value="5" />
+        <span id="co2Value">5</span>
+      </div>
+      <div>
+        <label for="stopsSlider">Stops Importance (0-10): </label>
+        <input type="range" id="stopsSlider" min="0" max="10" value="5" />
+        <span id="stopsValue">5</span>
+      </div>
+      <div>
+        <label for="priceSlider">Price Importance (0-10): </label>
+        <input type="range" id="priceSlider" min="0" max="10" value="5" />
+        <span id="priceValue">5</span>
+      </div>
     </div>
 
     <div id="result">
@@ -24,7 +47,9 @@
             <th>Origin</th>
             <th>Destination</th>
             <th>Price</th>
+            <th>Duration</th>
             <th>CO2 Emissions</th>
+            <th>Stops</th>
           </tr>
         </thead>
         <tbody>
@@ -34,32 +59,58 @@
     </div>
 
     <script>
+      // Update slider values dynamically
+      const sliders = ['duration', 'co2', 'stops', 'price'];
+      sliders.forEach((slider) => {
+        const sliderElement = document.getElementById(`${slider}Slider`);
+        const valueElement = document.getElementById(`${slider}Value`);
+        sliderElement.addEventListener('input', () => {
+          valueElement.textContent = sliderElement.value;
+        });
+      });
+
       document.getElementById("searchButton").addEventListener("click", async () => {
         const origin = document.getElementById("origin").value;
-        const destination = document.getElementById("destination").value;
         const maxBudget = document.getElementById("maxBudget").value;
+
+        // Get slider values
+        const durationImportance = document.getElementById("durationSlider").value;
+        const co2Importance = document.getElementById("co2Slider").value;
+        const stopsImportance = document.getElementById("stopsSlider").value;
+        const priceImportance = document.getElementById("priceSlider").value;
 
         try {
           const response = await axios.post("http://127.0.0.1:5000/search_flights", {
             origin,
-            destination,
             max_budget: parseFloat(maxBudget),
+            preferences: {
+              duration: parseInt(durationImportance),
+              co2: parseInt(co2Importance),
+              stops: parseInt(stopsImportance),
+              price: parseInt(priceImportance),
+            },
           });
 
           const results = response.data;
+          console.log("API Response:", results); // Debugging
           const tableBody = document.querySelector("#flightsTable tbody");
           tableBody.innerHTML = ""; // Clear previous results
 
           if (results.length === 0) {
-            tableBody.innerHTML = "<tr><td colspan='4'>No flights found</td></tr>";
+            tableBody.innerHTML = "<tr><td colspan='6'>No flights found</td></tr>";
           } else {
-            results.forEach(flight => {
+            console.log("Full API Response:", results);
+            resultsArray = Array.from(results)
+            resultsArray.forEach((flight) => {
+              console.log("Flight Object:", flight);
               const row = `
                 <tr>
                   <td>${flight.origin}</td>
                   <td>${flight.destination}</td>
                   <td>${flight.price}</td>
+                  <td>${flight.duration}</td>
                   <td>${flight.co2_emissions}</td>
+                  <td>${flight.stops}</td>
                 </tr>
               `;
               tableBody.innerHTML += row;

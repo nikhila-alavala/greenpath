@@ -1,6 +1,6 @@
 import { initMap, loadMapOnRefresh, renderRoute} from "./map.js";
 import { calculateDistanceToDestinations } from "./destination.js";
-import {} from "./vehicle.js";
+import {getVehicleId, getVehicleModelId} from "./vehicle.js";
 
 window.initMap = initMap;
 
