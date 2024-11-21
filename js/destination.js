@@ -1,7 +1,7 @@
 export function calculateDistanceToDestinations(start, destinations = []) {
   const directionsService = new google.maps.DirectionsService();
-  const displayContainer = document.getElementById("distance-display");
-  displayContainer.innerHTML = ""; // Clear previous results
+  // const displayContainer = document.getElementById("distance-display");
+  // displayContainer.innerHTML = ""; // Clear previous results
 
   // Iterate over each destination to calculate the distance
   const distancePromises = destinations.map((destination, index) => {
@@ -25,7 +25,7 @@ export function calculateDistanceToDestinations(start, destinations = []) {
           }: From ${startAddress} to ${endAddress} - ${distanceKm.toFixed(
             2
           )} km`;
-          displayContainer.appendChild(distanceElement);
+          // displayContainer.appendChild(distanceElement);
 
           console.log(
             `Route ${
@@ -52,7 +52,7 @@ export function calculateDistanceToDestinations(start, destinations = []) {
           errorElement.innerText = `Route ${
             index + 1
           }: Could not calculate distance to ${destination}`;
-          displayContainer.appendChild(errorElement);
+          // displayContainer.appendChild(errorElement);
 
           reject(
             new Error(`Failed to calculate route to ${destination}: ${status}`)
