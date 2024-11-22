@@ -10,6 +10,7 @@ Routes from one starting location to many destination location:
 
 Version 2 Flight Calculator Update.
 1. If you don't have flask installed, run pip install flask
-2. if you don't have cors, run pip install flask-cors
+2. If you don't have cors, run pip install flask-cors
+3. If you don't have geopy, run pip install geopy
 3. run python main.py 
 4. enter the file path to index.html into your browser

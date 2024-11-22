@@ -158,3 +158,42 @@ export function renderRoute(
     );
   }
 }
+
+export function drawMapWithPins(destinations) {
+  console.log("Destinations received in drawMapWithPins:", destinations);
+  const width = 960, height = 500;
+
+  // Load the GeoJSON data
+  d3.json("https://d3js.org/world-110m.v1.json").then((worldData) => {
+      const projection = d3.geoMercator().scale(150).translate([width / 2, height / 2]);
+      const path = d3.geoPath().projection(projection);
+
+      // Create SVG container
+      const svg = d3.select("#map");
+
+      // Draw map
+      svg.append("g")
+          .selectAll("path")
+          .data(topojson.feature(worldData, worldData.objects.countries).features)
+          .enter()
+          .append("path")
+          .attr("d", path)
+          .attr("fill", "#ccc")
+          .attr("stroke", "#333");
+
+      // Add pins for destinations
+      svg.selectAll("circle")
+          .data(destinations)
+          .enter()
+          .append("circle")
+          .attr("cx", (d) => projection([d.longitude, d.latitude])[0])
+          .attr("cy", (d) => projection([d.longitude, d.latitude])[1])
+          .attr("r", (d) => d.preference_score * 5) // Scale radius by pref score
+          .attr("fill", (d) => `rgba(255, 0, 0, ${d.preference_score})`) // Scale saturation by pref score
+          .attr("stroke", "#000")
+          .attr("stroke-width", 1)
+          .append("title")
+          .text((d) => `${d.destination}: ${d.preference_score}`);
+  });
+}
+

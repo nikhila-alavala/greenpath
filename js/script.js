@@ -1,4 +1,4 @@
-import { initMap, loadMapOnRefresh, renderRoute} from "./map.js";
+import { initMap, loadMapOnRefresh, renderRoute, drawMapWithPins} from "./map.js";
 import { calculateDistanceToDestinations } from "./destination.js";
 // import {getVehicleId, getVehicleModelId} from "./vehicle.js";
 
@@ -320,3 +320,44 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// document.addEventListener("DOMContentLoaded", () => {
+//   console.log("DOM fully loaded. Attaching event listener to searchButton.");
+
+//   const searchButton = document.getElementById("searchButton");
+//   if (searchButton) {
+//     console.log("Search button found.");
+//     searchButton.addEventListener("click", async () => {
+//       console.log("Search button clicked.");
+//       const origin = document.getElementById("origin").value;
+//       const maxBudget = document.getElementById("maxBudget").value;
+
+//       const preferences = {
+//         duration: parseInt(document.getElementById("durationSlider").value),
+//         co2: parseInt(document.getElementById("co2Slider").value),
+//         stops: parseInt(document.getElementById("stopsSlider").value),
+//         price: parseInt(document.getElementById("priceSlider").value),
+//       };
+
+//       try {
+//         const response = await axios.post("http://127.0.0.1:5000/search_flights", {
+//           origin,
+//           max_budget: parseFloat(maxBudget),
+//           preferences,
+//         });
+
+//         const results = response.data.map(flight => ({
+//           destination: flight.destination,
+//           latitude: flight.latitude, // Ensure backend provides these
+//           longitude: flight.longitude,
+//           preference_score: flight.customer_preference_score,
+//         }));
+//         console.log("Results to be visualized:", results);
+//         drawMapWithPins(results);
+//       } catch (error) {
+//         console.error("Error fetching flight recommendations:", error);
+//       }
+//     });
+//   } else {
+//     console.error("Search button not found in the DOM.");
+//   }
+// });

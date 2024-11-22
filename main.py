@@ -1,11 +1,38 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS  
 import pandas as pd
+import time
+from geopy.geocoders import Nominatim
 
 app = Flask(__name__)
 CORS(app)  
 
 DATA_FILE = 'Full_Flight_data.csv'
+
+geolocator = Nominatim(user_agent="flight_app")
+geo_cache = {}
+
+def get_lat_long(location, retries=3, base_delay=2):
+    """Get latitude and longitude for a given location with retries."""
+    if location in geo_cache:
+        return geo_cache[location]
+    
+    for attempt in range(retries):
+        try:
+            loc = geolocator.geocode(location, timeout=10)
+            if loc:
+                print(f"Geolocation for {location}: Latitude={loc.latitude}, Longitude={loc.longitude}")
+                coords = (loc.latitude, loc.longitude)
+                geo_cache[location] = coords
+                return coords
+            else:
+                print(f"Geolocation not found for {location}")
+                return None, None
+        except Exception as e:
+            print(f"Attempt {attempt + 1} failed for {location}: {e}")
+            time.sleep(base_delay * (attempt + 1))  # Exponential backoff
+    print(f"All retries failed for {location}")
+    return None, None
 
 def normalize_flight_data():
     df = pd.read_csv(DATA_FILE)
@@ -78,6 +105,12 @@ def search_flights():
     if not scored_flights:
         print("No flights found after scoring.")
         return jsonify([])
+    
+    # Add lat and long to each flight
+    for flight in scored_flights:
+        lat, lon = get_lat_long(flight['destination'])
+        flight['latitude'] = lat
+        flight['longitude'] = lon
 
     print("Returning Scored Flights:")
     print(scored_flights[:100]) 
