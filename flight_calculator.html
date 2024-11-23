@@ -69,8 +69,26 @@
     </div>    
     
     <script>
-      function drawMapWithPins(destinations) {
-        console.log("drawMapWithPins called with:", destinations);
+      async function fetchOrigin(originName) {
+        try {
+          const response = await axios.post("http://127.0.0.1:5000/get_origin", {
+            origin: originName,
+          });
+
+          if (response.data.error) {
+            console.error("Error fetching origin:", response.data.error);
+            return null;
+          }
+
+          return response.data.origin; // Contains latitude, longitude, and name
+        } catch (error) {
+          console.error("Error fetching origin:", error);
+          return null;
+        }
+      }
+
+      function drawMapWithPins(destinations, origin) {
+        console.log("drawMapWithPins called with:", destinations, "and origin:", origin);
 
         const svg = d3.select("#map");
         svg.selectAll("*").remove();
@@ -123,9 +141,21 @@
             .append("path")
             .attr("d", path)
             .attr("fill", "#a8ddb5") // Light green for land
-            .attr("stroke", "#00441b"); // Dark green for borders
+            .attr("stroke", "#ffffff"); // White for borders
 
-          svg.selectAll("circle")
+          // Plot origin (blue pin)
+          if (origin) {
+            svg.append("circle")
+              .attr("cx", projection([origin.longitude, origin.latitude])[0])
+              .attr("cy", projection([origin.longitude, origin.latitude])[1])
+              .attr("r", 2.5)
+              .attr("fill", "blue")
+              .attr("stroke", "#000")
+              .attr("stroke-width", 1)
+          }
+
+          // Plot destinations
+          svg.selectAll("circle.destination")
             .data(destinations)
             .enter()
             .append("circle")
@@ -160,89 +190,8 @@
             });
         });
       }
-      // function drawMapWithPins(destinations) {
-      //   console.log("drawMapWithPins called with:", destinations);
-
-      //   // const width = 960, height = 500;
-      //   const svg = d3.select("#map");
-      //   svg.selectAll("*").remove();
-
-      //   // Calculate dynamic width and height
-      //   const containerWidth = document.getElementById("map-container").clientWidth;
-      //   const containerHeight = containerWidth * 0.52;
-
-      //   svg.attr("width", containerWidth).attr("height", containerHeight);
-
-      //   const scores = destinations.map(d => d.preference_score);
-      //   const minScore = Math.min(...scores);
-      //   const maxScore = Math.max(...scores);
-
-      //   // Define scales for radius and color opacity
-      //   const radiusScale = d3.scaleLinear()
-      //     .domain([minScore, maxScore])
-      //     .range([3, 10]); // Adjust radii for contrast
-
-      //   const colorScale = d3.scaleLinear()
-      //     .domain([minScore, maxScore])
-      //     .range([0.4, 1]); // Opacity range for greater contrast
-
-      //   d3.json("https://d3js.org/world-110m.v1.json").then((worldData) => {
-      //     const projection = d3.geoMercator()
-      //       .scale(containerWidth / (2 * Math.PI))
-      //       .translate([containerWidth / 2, containerHeight / 2]);
-      //     const path = d3.geoPath().projection(projection);
-
-      //     svg.append("g")
-      //       .selectAll("path")
-      //       .data(topojson.feature(worldData, worldData.objects.countries).features)
-      //       .enter()
-      //       .append("path")
-      //       .attr("d", path)
-      //       .attr("fill", "#ccc")
-      //       .attr("stroke", "#333");
-
-      //     svg.selectAll("circle")
-      //       .data(destinations)
-      //       .enter()
-      //       .append("circle")
-      //       .attr("cx", (d) => projection([d.longitude, d.latitude])[0])
-      //       .attr("cy", (d) => projection([d.longitude, d.latitude])[1])
-      //       .attr("r", (d) => radiusScale(d.preference_score))
-      //       .attr("fill", (d) => `rgba(255, 0, 0, ${colorScale(d.preference_score)})`)
-      //       .attr("stroke", "#000")
-      //       .attr("stroke-width", 1)
-      //       .on("mouseover", function (event, d) {
-      //         d3.select(this).attr("stroke", "yellow").attr("stroke-width", 2);
-      //         tooltip
-      //           .html(`
-      //             <strong>Airport:</strong> ${d.destination}<br>
-      //             <strong>Preference Score:</strong> ${d.preference_score}<br>
-      //             <strong>Stops:</strong> ${d.stops}
-      //           `)
-      //           .style("left", `${event.pageX + 10}px`)
-      //           .style("top", `${event.pageY + 10}px`)
-      //           .style("display", "block");
-      //       })
-      //       .on("mousemove", function (event) {
-      //         tooltip
-      //           .style("left", `${event.pageX + 10}px`)
-      //           .style("top", `${event.pageY + 10}px`);
-      //       })
-      //       .on("mouseout", function () {
-      //         d3.select(this).attr("stroke", "#000").attr("stroke-width", 1);
-      //         tooltip.style("display", "none");
-      //       });
-      //       // .append("title")
-      //       // .text((d) => `${d.destination}: ${d.preference_score}`);
-      //   });
-      // }
-      // const container = document.getElementById("map-container");
-      // if (!container) {
-      //   console.error("Map container not found in the DOM.");
-      //   // return;
-      // }
       window.addEventListener("resize", () => {
-      // Redraw the map on window resize
+      // Redraw map on resize
       const destinations = JSON.parse(sessionStorage.getItem("destinations")) || [];
       if (destinations.length > 0) {
         drawMapWithPins(destinations);
@@ -259,12 +208,12 @@
           valueElement.textContent = sliderElement.value;
         });
       });
-
       document.getElementById("searchButton").addEventListener("click", async () => {
-        const origin = document.getElementById("origin").value;
+        const originName = document.getElementById("origin").value;
+        const origin = await fetchOrigin(originName);
+
         const maxBudget = document.getElementById("maxBudget").value;
 
-        // Get slider values
         const durationImportance = document.getElementById("durationSlider").value;
         const co2Importance = document.getElementById("co2Slider").value;
         const stopsImportance = document.getElementById("stopsSlider").value;
@@ -272,7 +221,7 @@
 
         try {
           const response = await axios.post("http://127.0.0.1:5000/search_flights", {
-            origin,
+            origin: originName,
             max_budget: parseFloat(maxBudget),
             preferences: {
               duration: parseInt(durationImportance),
@@ -283,31 +232,7 @@
           });
 
           const results = response.data;
-          console.log("API Response:", results); // Debugging
-          const tableBody = document.querySelector("#flightsTable tbody");
-          tableBody.innerHTML = ""; // Clear previous results
-
-          if (results.length === 0) {
-            tableBody.innerHTML = "<tr><td colspan='6'>No flights found</td></tr>";
-          } else {
-            console.log("Full API Response:", results);
-            resultsArray = Array.from(results)
-            resultsArray.forEach((flight) => {
-              console.log("Flight Object:", flight);
-              const row = `
-                <tr>
-                  <td>${flight.origin}</td>
-                  <td>${flight.destination}</td>
-                  <td>${flight.price}</td>
-                  <td>${flight.duration}</td>
-                  <td>${flight.co2_emissions}</td>
-                  <td>${flight.stops}</td>
-                </tr>
-              `;
-              tableBody.innerHTML += row;
-            });
-          }
-          drawMapWithPins(results.map(flight => ({
+          const destinations = results.map(flight => ({
             destination: flight.destination,
             latitude: flight.latitude,
             longitude: flight.longitude,
@@ -315,7 +240,9 @@
             stops: flight.stops,
             price: flight.price,
             co2_emissions: flight.co2_emissions,
-          })));
+          }));
+
+          drawMapWithPins(destinations, origin);
         } catch (error) {
           console.error("Error fetching flight data:", error);
           alert("An error occurred. Please try again.");

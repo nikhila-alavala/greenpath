@@ -13,4 +13,4 @@ Start up
 3. Run python3 -m http.server 8000 in the second terminal
 4. Enter http://localhost:8000/ into browser
 
-Feature explaination
+Feature explanation

@@ -19,7 +19,7 @@ def get_lat_long(location, retries=3, base_delay=2):
     
     for attempt in range(retries):
         try:
-            loc = geolocator.geocode(location, timeout=10)
+            loc = geolocator.geocode(f"{location} Airport", timeout=10)
             if loc:
                 print(f"Geolocation for {location}: Latitude={loc.latitude}, Longitude={loc.longitude}")
                 coords = (loc.latitude, loc.longitude)
@@ -30,7 +30,7 @@ def get_lat_long(location, retries=3, base_delay=2):
                 return None, None
         except Exception as e:
             print(f"Attempt {attempt + 1} failed for {location}: {e}")
-            time.sleep(base_delay * (attempt + 1))  # Exponential backoff
+            time.sleep(base_delay * (attempt + 1))
     print(f"All retries failed for {location}")
     return None, None
 
@@ -89,7 +89,7 @@ def search_flights():
     
     if not max_budget or not origin:
         return jsonify({"error": "Missing required fields"}), 400
-
+    
     filtered_flights = filter_flights(float(max_budget), origin)
     if not filtered_flights:
         print("No flights found after filtering.")
@@ -122,6 +122,28 @@ def search_flights():
     print(unique_recommendations)
 
     return jsonify(unique_recommendations)
+
+@app.route('/get_origin', methods=['POST'])
+def get_origin():
+    data = request.json
+    origin = data.get('origin')
+    
+    if not origin:
+        return jsonify({"error": "Origin is required"}), 400
+    
+    origin_lat, origin_lon = get_lat_long(origin)
+    if origin_lat is None or origin_lon is None:
+        return jsonify({"error": "Unable to locate origin"}), 400
+
+    response = {
+        "origin": {
+            "latitude": origin_lat,
+            "longitude": origin_lon,
+            "name": origin
+        }
+    }
+    return jsonify(response)
+
 
 
 if __name__ == '__main__':
