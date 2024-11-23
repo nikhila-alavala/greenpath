@@ -105,16 +105,23 @@ def search_flights():
     if not scored_flights:
         print("No flights found after scoring.")
         return jsonify([])
-    
-    # Add lat and long to each flight
-    for flight in scored_flights:
-        lat, lon = get_lat_long(flight['destination'])
-        flight['latitude'] = lat
-        flight['longitude'] = lon
 
-    print("Returning Scored Flights:")
-    print(scored_flights[:100]) 
-    return jsonify(scored_flights[:100])
+    # Ensure unique recommendations based on destinations
+    unique_recommendations = []
+    seen_destinations = set()
+
+    for flight in scored_flights:
+        if flight['destination'] not in seen_destinations:
+            seen_destinations.add(flight['destination'])
+            lat, lon = get_lat_long(flight['destination'])
+            flight['latitude'] = lat
+            flight['longitude'] = lon
+            unique_recommendations.append(flight)
+
+    print("Returning Unique Scored Flights:")
+    print(unique_recommendations)
+
+    return jsonify(unique_recommendations)
 
 
 if __name__ == '__main__':
