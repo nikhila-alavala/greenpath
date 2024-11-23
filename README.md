@@ -1,7 +1,11 @@
+Download:
+1. git clone https://github.gatech.edu/nalavala6/greenpath.git
+
 Pre-req
 1. If you don't have flask installed, run pip install flask
 2. If you don't have cors, run pip install flask-cors
 3. If you don't have geopy, run pip install geopy
+4. Unzip Full_Flight_Data.csv.zip
 
 Start up
 1. Have two separate terminals open
