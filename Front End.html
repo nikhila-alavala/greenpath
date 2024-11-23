@@ -9,18 +9,29 @@
 
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <h1>Interactive Carbon Calculator</h1>
+  <body><a href="index.html"><button>Home</button></a>
+    
+    <h1>Interactive Carbon Calculator Cars</h1>
     <div>
       <div>
+        <label for="">Starting Location</label>
         <input id="start" type="text" placeholder="Starting location" />
         <!-- <input id="end" type="text" placeholder="Destination" /> -->
 
-        <div id="waypoints-container">
-          <!-- Additional destinations will be appended here -->
+        <div id="route-inputs" style="display: flex; align-items: center">
+          <label for="">Destination(s):</label
+          ><input id="end" type="text" placeholder="Destination" />
+          <div id="waypoints-container">
+            <!-- Additional destinations will be appended here -->
+          </div>
         </div>
 
-        <input id="end" type="text" placeholder="Destination" />
+        <div id="vMetadata">
+          <label for="">Vehicle: </label> <input id="vehicleMake" type="text" placeholder="Vehicle Make" />
+          <input id="vehicleModel" type="text" placeholder="Vehicle Model" />
+          <input id="vehicleYear" type="number" placeholder="Vehicle Year" />
+        </div>
+
         <button type="button" onclick="addWaypoint()">Add Destination</button>
 
         <button id="calculate">Show Routes</button>
@@ -31,14 +42,9 @@
         <option value="transit">Train</option>
         <option value="flying">Plane</option>
       </select> -->
-      <div>car</div>
-      <div><a href="index.html">Plane</a></div>
+      <!-- <div>car</div>
+      <div><a href="index.html">Plane</a></div> -->
       <!-- <button onclick="calculateRoute()" id="calculate">Calculate Carbon Footprint</button> -->
-    </div>
-    <div id="vMetadata">
-      <input id="vehicleMake" type="text" placeholder="Vehicle Make" />
-      <input id="vehicleModel" type="text" placeholder="Vehicle Model" />
-      <input id="vehicleYear" type="number" placeholder="Vehicle Year" />
     </div>
 
     <div id="routeInfo">

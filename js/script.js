@@ -15,7 +15,7 @@ loadMapOnRefresh();
 
 document.getElementById("calculate").addEventListener("click", () => {
   const start = document.getElementById("start").value;
-  const transportation = document.getElementById("transportation").value;
+  const transportation = "driving"
   const vehicleMake = document.getElementById("vehicleMake")?.value || "";
   const vehicleModel = document.getElementById("vehicleModel")?.value || "";
   const vehicleYear = document.getElementById("vehicleYear")?.value || "";
@@ -51,7 +51,7 @@ document.getElementById("calculate").addEventListener("click", () => {
 
 document.getElementById("calculate").addEventListener("click", () => {
   const start = document.getElementById("start").value;
-  const transportation = document.getElementById("transportation").value;
+  const transportation = "driving"
   console.log(`Selected transportation mode: ${transportation}`); // Debugging log
   const destinations = getDestinations();
 
@@ -302,62 +302,4 @@ document.addEventListener("DOMContentLoaded", () => {
   passengerFields.innerHTML = `
     <input id="passengerCount" type="number" placeholder="Number of Passengers" />
   `;
-
-  // Add event listener for transportation mode changes
-  transportationSelect.addEventListener("change", () => {
-    const selectedMode = transportationSelect.value;
-
-    // Clear previous dynamic inputs
-    document.getElementById("vMetadata").replaceChildren()
-
-    if (selectedMode === "driving") {
-      // Show vehicle fields for driving
-      document.getElementById("vMetadata").appendChild(vehicleFields);
-    } else if (selectedMode === "flying") {
-      // Show passenger field for flying
-      document.getElementById("vMetadata").appendChild(passengerFields);
-    }
-  });
 });
-
-// document.addEventListener("DOMContentLoaded", () => {
-//   console.log("DOM fully loaded. Attaching event listener to searchButton.");
-
-//   const searchButton = document.getElementById("searchButton");
-//   if (searchButton) {
-//     console.log("Search button found.");
-//     searchButton.addEventListener("click", async () => {
-//       console.log("Search button clicked.");
-//       const origin = document.getElementById("origin").value;
-//       const maxBudget = document.getElementById("maxBudget").value;
-
-//       const preferences = {
-//         duration: parseInt(document.getElementById("durationSlider").value),
-//         co2: parseInt(document.getElementById("co2Slider").value),
-//         stops: parseInt(document.getElementById("stopsSlider").value),
-//         price: parseInt(document.getElementById("priceSlider").value),
-//       };
-
-//       try {
-//         const response = await axios.post("http://127.0.0.1:5000/search_flights", {
-//           origin,
-//           max_budget: parseFloat(maxBudget),
-//           preferences,
-//         });
-
-//         const results = response.data.map(flight => ({
-//           destination: flight.destination,
-//           latitude: flight.latitude, // Ensure backend provides these
-//           longitude: flight.longitude,
-//           preference_score: flight.customer_preference_score,
-//         }));
-//         console.log("Results to be visualized:", results);
-//         drawMapWithPins(results);
-//       } catch (error) {
-//         console.error("Error fetching flight recommendations:", error);
-//       }
-//     });
-//   } else {
-//     console.error("Search button not found in the DOM.");
-//   }
-// });
