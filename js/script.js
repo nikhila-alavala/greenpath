@@ -194,7 +194,7 @@ async function calculateCarbonForRoutes(
       startAddress: route.startAddress,
       endAddress: route.endAddress,
       distanceKm: route.distanceKm,
-      carbonKg: emissionData.data.attributes.carbon_kg,
+      carbonLb: emissionData.data.attributes.carbon_lb,
     };
   });
 
@@ -219,7 +219,7 @@ async function calculateCarbonForRoutes(
         resultElement.innerText = `
           Route ${result.routeIndex}: From ${result.startAddress} to ${result.endAddress}
           - Distance: ${result.distanceKm} km
-          - Carbon Emissions: ${result.carbonKg} kg of CO₂
+          - Carbon Emissions: ${result.carbonLb} pounds of CO₂
         `;
         resultContainer.appendChild(resultElement);
       });

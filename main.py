@@ -7,7 +7,7 @@ from geopy.geocoders import Nominatim
 app = Flask(__name__)
 CORS(app)  
 
-DATA_FILE = 'Full_Flight_data.csv'
+DATA_FILE = 'Full_Flight_Data_Folder.csv/Full_Flight_data.csv'
 
 geolocator = Nominatim(user_agent="flight_app")
 geo_cache = {}

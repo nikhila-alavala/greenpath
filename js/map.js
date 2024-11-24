@@ -43,7 +43,7 @@ export function renderRoute(
     map: map,
     suppressMarkers: true, // Disable default markers
     polylineOptions: {
-      strokeColor: getRandomColor(), // Set a unique color for each route
+      strokeColor: "green", // Set a unique color for each route
       strokeWeight: 4,
     },
   });
