@@ -20,7 +20,7 @@ Our application has 2 features to cover 2 different modes of transportation and 
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i. Please make sure these inputs are spelled correctly <br>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. Enter a origin city (ex: Atlanta) <br>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. Enter at least 1 destination city (ex: Boston, Houston, New York City, etc) <br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. If adding > 1 destination, click "Add Destination" <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i. If adding > 1 destination, click "Add Destination" <br>
        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Please add no more than 3 <br>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d. Click "Show Routes" <br>
 2. Air travel: find an ideal destination based on budget and emissions <br>
