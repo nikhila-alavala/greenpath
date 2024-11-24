@@ -15,7 +15,7 @@
 
 **Feature explanation**
 Our application has 2 features to cover 2 different modes of transportation and use cases:
-1. Car travel: compare emissions for multiple destinations \\
+1. Car travel: compare emissions for multiple destinations <br>
   a. Enter make, model, and year under vehicle information
     i. Please make sure these inputs are spelled correctly
   b. Enter a origin city (ex: Atlanta)
