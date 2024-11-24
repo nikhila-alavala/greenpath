@@ -15,18 +15,18 @@
 
 **Feature explanation**
 Our application has 2 features to cover 2 different modes of transportation and use cases:
-1. Car travel: compare emissions for multiple destinations 
-  > a. Enter make, model, and year under vehicle information 
-    >> i. Please make sure these inputs are spelled correctly
-  > b. Enter a origin city (ex: Atlanta)
-  >c. Enter at least 1 destination city (ex: Boston, Houston, New York City, etc)
-    >>i. If adding > 1 destination, click "Add Destination"
-       >>>- Please add no more than 3
-  >d. Click "Show Routes"
-2. Air travel: find an ideal destination based on budget and emissions
-  >a. Enter an origin airport code (ex: ATL)
-  >b. Enter a budget (ex: 5000)
-  >c. Adjust prefence scales as see fit
-    >>i. Scales are 0-10 with 0 = not important at all & 10 = most important
-  >d. Hit "Search Flights"
-  >e. Hover over resulting pins in the map visualization to see expanded data about the destination
+1. Car travel: compare emissions for multiple destinations <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. Enter make, model, and year under vehicle information <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i. Please make sure these inputs are spelled correctly <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. Enter a origin city (ex: Atlanta) <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. Enter at least 1 destination city (ex: Boston, Houston, New York City, etc) <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. If adding > 1 destination, click "Add Destination" <br>
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Please add no more than 3 <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d. Click "Show Routes" <br>
+2. Air travel: find an ideal destination based on budget and emissions <br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. Enter an origin airport code (ex: ATL)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. Enter a budget (ex: 5000)<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. Adjust prefence scales as see fit <br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i. Scales are 0-10 with 0 = not important at all & 10 = most important<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d. Hit "Search Flights"<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e. Hover over resulting pins in the map visualization to see expanded data about the destination<br>
