@@ -1,16 +1,32 @@
-Download:
+**Download**
 1. git clone https://github.gatech.edu/nalavala6/greenpath.git
 
-Pre-req
+**Pre-req**
 1. If you don't have flask installed, run pip install flask
 2. If you don't have cors, run pip install flask-cors
 3. If you don't have geopy, run pip install geopy
 4. Unzip Full_Flight_Data.csv.zip
 
-Start up
+**Start up**
 1. Have two separate terminals open
 2. Run python main.py in the first terminal
 3. Run python3 -m http.server 8000 in the second terminal
 4. Enter http://localhost:8000/ into browser
 
-Feature explanation
+**Feature explanation**
+Our application has 2 features to cover 2 different modes of transportation and use cases:
+1. Car travel: compare emissions for multiple destinations
+  a. Enter make, model, and year under vehicle information
+    i. Please make sure these inputs are spelled correctly
+  b. Enter a origin city (ex: Atlanta)
+  c. Enter at least 1 destination city (ex: Boston, Houston, New York City, etc)
+    i. If adding > 1 destination, click "Add Destination"
+       - Please add no more than 3
+  d. Click "Show Routes"
+3. Air travel: find an ideal destination based on budget and emissions
+  a. Enter an origin airport code (ex: ATL)
+  b. Enter a budget (ex: 5000)
+  c. Adjust prefence scales as see fit
+    i. Scales are 0-10 with 0 = not important at all & 10 = most important
+  d. Hit "Search Flights"
+  e. Hover over resulting pins in the map visualization to see expanded data about the destination
